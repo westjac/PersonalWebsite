@@ -1,4 +1,6 @@
-on: push
+# IONOS FTP deploy retired: site now hosts on Vercel. Manual run only.
+on:
+  workflow_dispatch:
 name: 🚀 Deploy website on push
 jobs:
   web-deploy:
