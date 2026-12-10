@@ -47,6 +47,7 @@
     .bl { left: var(--pad); bottom: var(--pad); max-width: 560px; }
     .bl h1 { font-size: clamp(30px, 4.4vw, 60px); font-weight: 800; letter-spacing: -.045em; line-height: 1.02; }
     .bl h1 span { color: var(--mute); }
+    .roles { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin-bottom: 14px; }
     .bl p { margin-top: 16px; color: var(--mute); font-size: clamp(15px, 1.3vw, 18px); max-width: 470px; }
     .bl .cta { margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap; }
     .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 14px; transition: transform .4s var(--ease), background .3s, color .3s; }
@@ -90,10 +91,18 @@
     .vid img, .vid iframe { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; border-radius: 6px; border: 1px solid var(--line); background: #000; filter: saturate(.85); transition: filter .3s, transform .3s; }
     .vid:hover img, .vid:focus-visible img { filter: saturate(1.1); transform: translateY(-2px); }
     .vid::after { content: ""; position: absolute; left: 50%; top: 0; aspect-ratio: 1; width: 44px; margin: calc((100% * 9 / 16) / 2 - 22px) 0 0 -22px; border-radius: 50%; background: rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 7v10l8-5z'/%3E%3C/svg%3E") center/22px no-repeat; border: 1px solid rgba(255,255,255,.35); pointer-events: none; }
-    .vid.playing::after { display: none; }
+    .theater { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.92); backdrop-filter: blur(8px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 56px 16px 24px; animation: thIn .35s var(--ease); }
+    .theater[hidden] { display: none; }
+    .theater .screen { width: min(100%, calc((100vh - 120px) * 16 / 9)); aspect-ratio: 16/9; }
+    .theater iframe { width: 100%; height: 100%; border: 0; border-radius: 8px; background: #000; }
+    .theater .cap { color: #aaa; font-size: 12px; margin-top: 14px; letter-spacing: .08em; text-transform: uppercase; }
+    .theater .x { position: absolute; top: 14px; right: 16px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #1c1c1e; color: #fff; font-size: 15px; cursor: pointer; display: grid; place-items: center; }
+    .theater .x:hover { background: #2c2c2e; }
+    @keyframes thIn { from { opacity: 0; } }
     .vid .vt { display: block; font-size: 14px; font-weight: 600; margin-top: 8px; }
     .vid .vm { display: block; font-size: 11px; color: var(--mute); margin-top: 2px; }
     .more a { color: var(--mute); font-size: 14px; }
+    .sectors { color: var(--mute); font-size: 15px; line-height: 1.7; padding: 4px 0 8px; }
     .spectrum { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
     .spectrum div { padding: 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .spectrum div:nth-child(2n) { border-right: 0; } .spectrum div:nth-child(n+3) { border-bottom: 0; }
@@ -144,6 +153,7 @@
   </div>
 
   <div class="hud bl">
+    <div class="roles mono">Founder · Engineer · Filmmaker · Campaign strategist</div>
     <h1>A people person<br><span>in the technology space.</span></h1>
     <p>I help businesses and campaigns turn new technology into an edge, and I lead the people through the change that comes with it.</p>
     <div class="cta">
@@ -176,18 +186,21 @@
       <div class="item"><h4>Execution</h4><p>Systems that run inside the business every day. I stay close enough to the build to know it works.</p></div>
       <div class="item"><h4>Change</h4><p>Technology is the easy part. Earning trust and changing how a team works is where the value is won.</p></div>
       <div class="item"><h4>Speaking</h4><p>Talks for business audiences on what AI means for how they work and compete.</p></div>
+      <div class="item"><h4>Product</h4><p>Building the DelegateIQ platform, so the way we work with clients scales beyond any one engagement.</p></div>
+      <h5 class="mono">Who I work with</h5>
+      <p class="sectors">Energy · Construction · Agriculture · Financial services · Manufacturing · Philanthropy</p>
     </article>
 
     <article data-id="campaigns">
       <span class="mono">02 · Politics</span>
       <h2>Campaigns</h2>
-      <p class="intro">Campaigns test every skill at once, on deadline, in public. I've worked them <strong>from the server room to the street corner.</strong></p>
+      <p class="intro">Campaigns test every skill at once, on deadline, in public. I've worked them <strong>from the server room to the street corner</strong>, and I've knocked the doors and planted the signs too.</p>
       <h5 class="mono">The full spectrum</h5>
       <div class="spectrum">
         <div><b>Campaign software</b><span>Custom systems behind the operation</span></div>
         <div><b>Digital</b><span>Strategy and execution online</span></div>
         <div><b>Ads</b><span>TV and digital spots, concept to final cut</span></div>
-        <div><b>Ground game</b><span>Doors, phones and signs. Whatever the race needs.</span></div>
+        <div><b>Advising</b><span>Strategy, positioning and candidate briefs</span></div>
       </div>
       <h5 class="mono">Campaign ad production</h5>
       <div class="item"><h4>Marty Jackley for Congress · General election TV</h4><p>Produced the campaign's general election television ads, from concept and shoot through the final cut on air.</p></div>
@@ -219,6 +232,7 @@
       <p class="intro">I learned servers because I wanted my own Minecraft world, then <strong>charged players to keep the lights on.</strong> I've been building things that pay for themselves ever since.</p>
       <h5 class="mono">The path</h5>
       <div class="item"><h4>Minecraft servers</h4><p>My first infrastructure, and my first paying customers.</p></div>
+      <div class="item"><h4>Sturgis Photo &amp; Gifts · 2015</h4><p>First job: graphic design, plus the store's network and point-of-sale system.</p></div>
       <div class="item"><h4>South Dakota Mines</h4><p>B.S. in Computer Science, 2022.</p></div>
       <div class="item"><h4>Omnitech</h4><p>Software engineer, then sales engineer. Where I learned I like the room as much as the code.</p></div>
       <div class="item"><h4>Today</h4><p>AI systems in production for businesses across the region.</p></div>
@@ -237,7 +251,8 @@
       <h5 class="mono">Highlights</h5>
       <div class="item"><h4>SBHS 2020 Graduation</h4><p>When COVID cancelled everything, we produced it live: five angles, two announcers and a drone, on Facebook and YouTube.</p></div>
       <div class="item"><h4>Campaign ads</h4><p>General election TV ads for Marty Jackley's congressional campaign, from concept to broadcast.</p></div>
-      <div class="item"><h4>PowerHouse Dance DJs &amp; Sound</h4><p>Lead technician on live events across the Black Hills.</p></div>
+      <div class="item"><h4>PowerHouse Dance DJs &amp; Sound</h4><p>Lead technician designing sound, lighting and video for weddings, concerts, schools and corporate events across the Black Hills.</p></div>
+      <div class="item"><h4>Sodak Entertainment</h4><p>My first business, in high school: photography, video and DJ work in Sturgis.</p></div>
       <h5 class="mono">Selected work</h5>
       <div class="vids">
         <button class="vid" data-yt="0KUbcAKoaic" aria-label="Play SBHS 2020 Graduation"><img loading="lazy" src="https://i.ytimg.com/vi/0KUbcAKoaic/hqdefault.jpg" alt=""><span class="vt">SBHS 2020 Graduation</span><span class="vm mono">Live · multicam</span></button>
@@ -267,15 +282,30 @@
     </article>
   </aside>
 
+  <div class="theater" id="theater" role="dialog" aria-modal="true" aria-label="Video player" hidden>
+    <button class="x" id="tclose" aria-label="Close video">✕</button>
+    <div class="screen"></div>
+    <div class="cap mono"></div>
+  </div>
   <script>
-  document.addEventListener('click', e => {
-    const v = e.target.closest('.vid'); if (!v || v.classList.contains('playing')) return;
-    const f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + v.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
-    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = v.querySelector('.vt').textContent;
-    v.querySelector('img').replaceWith(f); v.classList.add('playing');
-  });
-</script>
+  (() => {
+    const th = document.getElementById('theater'), scr = th.querySelector('.screen'), cap = th.querySelector('.cap');
+    let last = null;
+    const close = () => { th.hidden = true; scr.innerHTML = ''; document.documentElement.classList.remove('theater-open'); last && last.focus(); };
+    document.addEventListener('click', e => {
+      const v = e.target.closest('.vid'); if (!v) return;
+      e.preventDefault(); e.stopPropagation(); last = v;
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + v.dataset.yt + '?autoplay=1&rel=0&playsinline=1&modestbranding=1';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = v.querySelector('.vt').textContent;
+      scr.innerHTML = ''; scr.appendChild(f); cap.textContent = v.querySelector('.vt').textContent + '  ·  ' + v.querySelector('.vm').textContent;
+      th.hidden = false; document.documentElement.classList.add('theater-open'); document.getElementById('tclose').focus();
+    }, true);
+    document.getElementById('tclose').addEventListener('click', close);
+    th.addEventListener('click', e => { if (e.target === th) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !th.hidden) { e.stopImmediatePropagation(); close(); } }, true);
+  })();
+  </script>
 <script type="module">
     import * as THREE from './assets/v2/three.module.min.js';
 
@@ -292,9 +322,9 @@
     // ---------- data ----------
     const AREAS = [
       { id: 'ai',        n: '01', t: 'Leading with AI', leaves: ['Strategy', 'Leadership', 'Change', 'DelegateIQ', 'Speaking', 'Execution'] },
-      { id: 'campaigns', n: '02', t: 'Campaigns',       leaves: ['TV ads', 'Digital', 'Ballot issues', 'Ground game', 'Candidates', 'Campaign software'] },
-      { id: 'building',  n: '03', t: 'Building',        leaves: ['Minecraft', 'SD Mines', 'Software', 'AI systems', 'Infrastructure'] },
-      { id: 'story',     n: '04', t: 'Storytelling',    leaves: ['Video', 'Live production', 'Drone', 'Photo', 'Sound', 'Design'] },
+      { id: 'campaigns', n: '02', t: 'Campaigns',       leaves: ['TV ads', 'Digital', 'Candidates', 'Campaign software', 'Ballot issues', 'Advising'] },
+      { id: 'building',  n: '03', t: 'Building',        leaves: ['AI systems', 'Custom software', 'Product', 'Sales engineering', 'Computer science', 'Infrastructure'] },
+      { id: 'story',     n: '04', t: 'Storytelling',    leaves: ['Film', 'Live production', 'Sound & lighting', 'Drone', 'Photo', 'Design'] },
     ];
 
     // ---------- panel + routing (works with or without WebGL) ----------
