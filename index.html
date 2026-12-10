@@ -85,6 +85,15 @@
     .item { border-top: 1px solid var(--line); padding: 14px 0 16px; }
     .item h4 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
     .item p { color: var(--mute); margin-top: 4px; font-size: 15px; }
+    .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin: 6px 0 22px; }
+    .vid { all: unset; cursor: pointer; display: block; position: relative; }
+    .vid img, .vid iframe { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; border-radius: 6px; border: 1px solid var(--line); background: #000; filter: saturate(.85); transition: filter .3s, transform .3s; }
+    .vid:hover img, .vid:focus-visible img { filter: saturate(1.1); transform: translateY(-2px); }
+    .vid::after { content: ""; position: absolute; left: 50%; top: 0; aspect-ratio: 1; width: 44px; margin: calc((100% * 9 / 16) / 2 - 22px) 0 0 -22px; border-radius: 50%; background: rgba(0,0,0,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 7v10l8-5z'/%3E%3C/svg%3E") center/22px no-repeat; border: 1px solid rgba(255,255,255,.35); pointer-events: none; }
+    .vid.playing::after { display: none; }
+    .vid .vt { display: block; font-size: 14px; font-weight: 600; margin-top: 8px; }
+    .vid .vm { display: block; font-size: 11px; color: var(--mute); margin-top: 2px; }
+    .more a { color: var(--mute); font-size: 14px; }
     .spectrum { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
     .spectrum div { padding: 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .spectrum div:nth-child(2n) { border-right: 0; } .spectrum div:nth-child(n+3) { border-bottom: 0; }
@@ -182,6 +191,13 @@
       </div>
       <h5 class="mono">Campaign ad production</h5>
       <div class="item"><h4>Marty Jackley for Congress · General election TV</h4><p>Produced the campaign's general election television ads, from concept and shoot through the final cut on air.</p></div>
+      <div class="vids">
+        <button class="vid" data-yt="1c46LLhrBZY" aria-label="Play Fighting and Winning for South Dakota"><img loading="lazy" src="https://i.ytimg.com/vi/1c46LLhrBZY/hqdefault.jpg" alt=""><span class="vt">Fighting and Winning for South Dakota</span><span class="vm mono">:30 · TV</span></button>
+        <button class="vid" data-yt="eprEyXmdfvM" aria-label="Play I Watched My Dad"><img loading="lazy" src="https://i.ytimg.com/vi/eprEyXmdfvM/hqdefault.jpg" alt=""><span class="vt">I Watched My Dad</span><span class="vm mono">:30 · TV</span></button>
+        <button class="vid" data-yt="AOUHmyR0Mmo" aria-label="Play My Roots Run Deep"><img loading="lazy" src="https://i.ytimg.com/vi/AOUHmyR0Mmo/hqdefault.jpg" alt=""><span class="vt">My Roots Run Deep</span><span class="vm mono">:30 · TV</span></button>
+        <button class="vid" data-yt="lWupWbAb41Y" aria-label="Play Stick With It"><img loading="lazy" src="https://i.ytimg.com/vi/lWupWbAb41Y/hqdefault.jpg" alt=""><span class="vt">Stick With It</span><span class="vm mono">:40 · TV</span></button>
+        <button class="vid" data-yt="gRbB3qjCQ8U" aria-label="Play A Life of Service"><img loading="lazy" src="https://i.ytimg.com/vi/gRbB3qjCQ8U/hqdefault.jpg" alt=""><span class="vt">A Life of Service</span><span class="vm mono">2:12 · Bio</span></button>
+      </div>
       <h5 class="mono">Campaign software</h5>
       <div class="item"><h4>Custom campaign operations technology</h4><p>Built the software campaigns run on behind the scenes: tools that organize the operation and move volunteers, voters and data faster than off-the-shelf options.</p></div>
       <h5 class="mono">Campaigns</h5>
@@ -222,6 +238,16 @@
       <div class="item"><h4>SBHS 2020 Graduation</h4><p>When COVID cancelled everything, we produced it live: five angles, two announcers and a drone, on Facebook and YouTube.</p></div>
       <div class="item"><h4>Campaign ads</h4><p>General election TV ads for Marty Jackley's congressional campaign, from concept to broadcast.</p></div>
       <div class="item"><h4>PowerHouse Dance DJs &amp; Sound</h4><p>Lead technician on live events across the Black Hills.</p></div>
+      <h5 class="mono">Selected work</h5>
+      <div class="vids">
+        <button class="vid" data-yt="0KUbcAKoaic" aria-label="Play SBHS 2020 Graduation"><img loading="lazy" src="https://i.ytimg.com/vi/0KUbcAKoaic/hqdefault.jpg" alt=""><span class="vt">SBHS 2020 Graduation</span><span class="vm mono">Live · multicam</span></button>
+        <button class="vid" data-yt="dwOlgRvHP6Y" aria-label="Play 21 Years with Dean Mahon"><img loading="lazy" src="https://i.ytimg.com/vi/dwOlgRvHP6Y/hqdefault.jpg" alt=""><span class="vt">21 Years with Dean Mahon</span><span class="vm mono">SD Mines</span></button>
+        <button class="vid" data-yt="FyfLBTlvLD4" aria-label="Play Sturgis Rally Promo"><img loading="lazy" src="https://i.ytimg.com/vi/FyfLBTlvLD4/hqdefault.jpg" alt=""><span class="vt">Sturgis Rally Promo</span><span class="vm mono">2018</span></button>
+        <button class="vid" data-yt="UaT2hxpmjMg" aria-label="Play Jump over Main Street"><img loading="lazy" src="https://i.ytimg.com/vi/UaT2hxpmjMg/hqdefault.jpg" alt=""><span class="vt">Jump over Main Street</span><span class="vm mono">Sturgis</span></button>
+        <button class="vid" data-yt="uFhrTwk8ono" aria-label="Play Terry Peak Lodge"><img loading="lazy" src="https://i.ytimg.com/vi/uFhrTwk8ono/hqdefault.jpg" alt=""><span class="vt">Terry Peak Lodge</span><span class="vm mono">Teaser</span></button>
+        <button class="vid" data-yt="i0Ewdw07GSY" aria-label="Play Champion Sponsorship"><img loading="lazy" src="https://i.ytimg.com/vi/i0Ewdw07GSY/hqdefault.jpg" alt=""><span class="vt">Champion Sponsorship</span><span class="vm mono">Branded</span></button>
+      </div>
+      <p class="more"><a href="https://www.youtube.com/@JacobWest" target="_blank" rel="noreferrer">Full archive on YouTube →</a></p>
       <h5 class="mono">From the archive</h5>
       <div class="archive">
         <div class="arc"><div class="img" style="background-image:url(assets/v2/grad2020.webp)"></div><div class="t"><b>SBHS Graduation</b><span>Live production · 2020</span></div></div>
@@ -241,7 +267,16 @@
     </article>
   </aside>
 
-  <script type="module">
+  <script>
+  document.addEventListener('click', e => {
+    const v = e.target.closest('.vid'); if (!v || v.classList.contains('playing')) return;
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + v.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = v.querySelector('.vt').textContent;
+    v.querySelector('img').replaceWith(f); v.classList.add('playing');
+  });
+</script>
+<script type="module">
     import * as THREE from './assets/v2/three.module.min.js';
 
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
